@@ -2,7 +2,7 @@ package com.gob.menuTerminal;
 
 import java.util.Scanner;
 
-import com.gob.presentacion.Presentacion;
+import com.gob.presentacion.PresentacionController;
 
 public class MenuTerminal {
     
@@ -77,8 +77,8 @@ public class MenuTerminal {
     public static void controladorOpciones(Integer opc){
         switch(opc){
             case 1:
-                Presentacion presentacion = new Presentacion();
-                presentacion.mostrarPresentacion();
+                PresentacionController presentacion = new PresentacionController();
+                presentacion.ejecutarPresentacion();
             break;
             
             case 2:
