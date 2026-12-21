@@ -26,10 +26,36 @@ public class PresentacionController {
 
     /*
         - Por: Gabriel Ordaz Baltazar 12/20/2026
+        - Objetivo: Mostrar el detalle de la presentacion del autor
+        - Precondiciones: Ninguna
+     */
+    public void mostrarDetallePresentacion(){
+        PresentacionPersona persona = new PresentacionPersona(  "Gabriel", 
+                                            "Ordaz", 
+                                            "Baltazar", 
+                                            24,
+                                            1.75, 
+                                            "Mexico", 
+                                            false);
+
+        System.out.println("");
+        System.out.println("*--------- 1) Presentacion/Detalle ----------*");
+        System.out.println("Nombre: " + persona.getNombre());   
+        System.out.println("Apellido Paterno: " + persona.getApellidoPaterno());
+        System.out.println("Apellido Materno: " + persona.getApellidoMaterno());
+        System.out.println("Edad: " + persona.getEdad());
+        System.out.println("Altura: " + persona.getAltura());
+        System.out.println("Pais de nacimiento: " + persona.getPaisNacimiento());
+        System.out.println("Casado: " + (persona.isCasado() ? "Sí" : "No"));
+        System.out.println("*--------------------------------------------*");
+    }
+    
+    /*
+        - Por: Gabriel Ordaz Baltazar 12/20/2026
         - Objetivo: Ejecutar la presentacion del autor
         - Precondiciones: Ninguna
      */
-    @SuppressWarnings("UnnecessaryContinue")
+    @SuppressWarnings("UnnecessaryContinue")//Permite continuar con el bucle hasta que seleccione la opcion 2
     public void ejecutarPresentacion(){
         //Variables locales
         Scanner entrada = new Scanner(System.in);
@@ -45,34 +71,16 @@ public class PresentacionController {
             try {
                 opc = Integer.parseInt(entrada.nextLine().trim());
                 if(opc == 1){
-                        PresentacionPersona persona = new PresentacionPersona(  "Gabriel", 
-                                            "Ordaz", 
-                                            "Baltazar", 
-                                            24,
-                                             1.75, 
-                                             "Mexico", 
-                                             false);
 
-                        System.out.println("");
-                        System.out.println("*--------- 1) Presentacion/Detalle ----------*");
-                        System.out.println("Nombre: " + persona.getNombre());   
-                        System.out.println("Apellido Paterno: " + persona.getApellidoPaterno());
-                        System.out.println("Apellido Materno: " + persona.getApellidoMaterno());
-                        System.out.println("Edad: " + persona.getEdad());
-                        System.out.println("Altura: " + persona.getAltura());
-                        System.out.println("Pais de nacimiento: " + persona.getPaisNacimiento());
-                        System.out.println("Casado: " + (persona.isCasado() ? "Sí" : "No"));
-                        System.out.println("*--------------------------------------------*");
-
+                    mostrarDetallePresentacion();
+                
                 }else if(opc == 2){
                     break;
                 }
-
             } catch (NumberFormatException e) {                
                 System.out.println("Ingresa un numero entero.");
                 continue;//Continua con el bucle hasta que seleccione la opcion 2
-            }
-            
+            }  
         }
 
     }

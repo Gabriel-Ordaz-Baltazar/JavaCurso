@@ -7,7 +7,7 @@ public class PresentacionPersona {
     private int     edad;
     private double  altura;
     private String  paisNacimiento;
-    private boolean casado;
+    private boolean isCasado;
 
     public PresentacionPersona(String nombre, String apellidoPaterno, String apellidoMaterno, int edad, double altura, String paisNacimiento, boolean casado) {
         this.nombre = nombre;
@@ -16,7 +16,7 @@ public class PresentacionPersona {
         this.edad = edad;
         this.altura = altura;
         this.paisNacimiento = paisNacimiento;
-        this.casado = casado;
+        this.isCasado = casado;
     }
 
     public PresentacionPersona(){
@@ -72,11 +72,11 @@ public class PresentacionPersona {
     }
 
     public boolean isCasado() {
-        return casado;
+        return isCasado;
     }
 
-    public void setCasado(boolean casado) {
-        this.casado = casado;
+    public void setCasado(boolean isCasado) {
+        this.isCasado = isCasado;
     }
 
 }

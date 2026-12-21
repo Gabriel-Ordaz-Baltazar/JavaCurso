@@ -74,7 +74,7 @@ public class MenuTerminal {
         - Objetivo: Controlar las opciones del menu de navegacion
         - Precondiciones: Tener la opcion seleccionada por el usuario en el menu de navegacion 
      */
-    public static void controladorOpciones(Integer opc){
+    public void controladorOpciones(Integer opc){
         switch(opc){
             case 1:
                 PresentacionController presentacion = new PresentacionController();
