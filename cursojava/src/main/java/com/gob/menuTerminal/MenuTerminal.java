@@ -3,26 +3,36 @@ package com.gob.menuTerminal;
 import java.util.Scanner;
 
 import com.gob.presentacion.PresentacionController;
+import com.gob.variablesJava.DetalleProductoController;
 
 public class MenuTerminal {
-    
 
-    /*  
+    /*
         - Por: Gabriel Ordaz Baltazar 12/20/2026
-        - Objetivo: Mostrar el menu de navegacion del programa 
-        - Precondiciones: Ninguna
+        - Objetivo: Controlar las opciones del menu de navegacion
+        - Precondiciones: Tener la opcion seleccionada por el usuario en el menu de navegacion 
     */
-    public void mostrarMenu(){
-        System.out.println("Instrucciones: Digite el numero de la opcion a la que dedesea ingresar");
-        System.out.println("");
+    public void controladorOpciones(Integer opc){
+        switch(opc){
+            case 1:
+                PresentacionController presentacion = new PresentacionController();
+                presentacion.ejecutarPresentacion();
+            break;
+            
+            case 2:
+                DetalleProductoController detalleProducto = new DetalleProductoController();
+                detalleProducto.ejecutarProducto();
+            break;
 
-        System.out.println("*------------------------------*");
-        System.out.println("*------MENU DE NAVEGACION------*");
-        System.out.println("*------------------------------*");
-        System.out.println("* 1) Presentacion              *");
-        System.out.println("* 2) Salir                     *");
-        System.out.println("*------------------------------*");
-    }
+            case 3:
+                System.out.println("Saliendo del programa...");
+            break;            
+
+            default:
+                System.out.println("Opcion no valida");
+                break;
+        }
+    }    
 
 
     /*  
@@ -35,6 +45,7 @@ public class MenuTerminal {
         //Variables locales
         Scanner entrada = new Scanner(System.in);
         int opc;
+        MenuTerminalVista vista = new MenuTerminalVista();
         
         //Inicio
         // El menú se repite hasta que un return termina programaTerminal().
@@ -42,7 +53,7 @@ public class MenuTerminal {
             System.out.println("");
             System.out.println("Curso de Java desde Cero");
             
-            mostrarMenu();
+            vista.mostrarMenu();
             System.out.print("Selecciona una opcion: ");
 
             try {
@@ -62,34 +73,9 @@ public class MenuTerminal {
             }
 
             // Si el usuario elige salir, return devuelve el control a main().
-            if (opc == 2) {
+            if (opc == 3) {
                 return;
             }  
         }
     }
-
-
-    /*
-        - Por: Gabriel Ordaz Baltazar 12/20/2026
-        - Objetivo: Controlar las opciones del menu de navegacion
-        - Precondiciones: Tener la opcion seleccionada por el usuario en el menu de navegacion 
-     */
-    public void controladorOpciones(Integer opc){
-        switch(opc){
-            case 1:
-                PresentacionController presentacion = new PresentacionController();
-                presentacion.ejecutarPresentacion();
-            break;
-            
-            case 2:
-                System.out.println("Saliendo del programa...");
-            break;
-
-            default:
-                System.out.println("Opcion no valida");
-                break;
-        }
-    }
-
-
 }
