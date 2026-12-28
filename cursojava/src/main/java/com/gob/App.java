@@ -10,7 +10,5 @@ public class App{
         
         //Inicializa el programa de la terminal
         menu.programaTerminal();
-
     }
-
 }
